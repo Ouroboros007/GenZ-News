@@ -48,20 +48,22 @@ export class TopHeadlines extends Component {
               <div key={pageIdx} className="w-full shrink-0">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                   {pageArticles.map((article, idx) => (
-                    <NewsItem
-                      key={article.article_id || article.link || `${pageIdx}-${idx}`}
-                      compact={true}
-                      title={article.title}
-                      description={article.description || 'Click Read More for details.'}
-                      imageUrl={article.image_url || 'https://picsum.photos/seed/genznews/800/500'}
-                      newsUrl={article.link}
-                      category={
-                        article.category?.[0]
-                          ? article.category[0].toUpperCase()
-                          : categoryKey.toUpperCase()
-                      }
-                      source={article.source_name || article.source_id || 'GenZ News'}
-                    />
+                <NewsItem
+                  key={article.article_id || article.link || `${pageIdx}-${idx}`}
+                  compact={true}
+                  title={article.title}
+                  description={article.description || 'Click Read More for details.'}
+                  imageUrl={article.image_url || 'https://picsum.photos/seed/genznews/800/500'}
+                  newsUrl={article.link}
+                  category={
+                    article.category?.[0]
+                      ? article.category[0].toUpperCase()
+                      : categoryKey.toUpperCase()
+                  }
+                  source={article.source_name || article.source_id || 'GenZ News'}
+                  pubDate={article.pubDate}
+                  pubDateTZ={article.pubDateTZ}
+                />
                   ))}
                 </div>
               </div>

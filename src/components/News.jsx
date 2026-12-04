@@ -314,8 +314,31 @@ export class News extends Component {
 
     if (loading) {
       return (
-        <div className="flex justify-center items-center h-80">
-          <span className="loading loading-spinner loading-lg text-primary"></span>
+        <div className="max-w-7xl mx-auto my-4 space-y-12">
+          {/* Trending News Skeleton */}
+          <section>
+            <div className="flex items-center justify-between mb-6">
+              <div className="skeleton h-8 w-52"></div>
+              <div className="flex items-center gap-2">
+                <div className="skeleton h-8 w-8 rounded-full"></div>
+                <div className="skeleton h-8 w-8 rounded-full"></div>
+              </div>
+            </div>
+            <NewsItem loading={true} />
+          </section>
+
+          {/* Top Headlines 3x4 Grid Skeleton */}
+          <section className="pt-4 border-t border-base-300">
+            <div className="flex items-center justify-between mb-6">
+              <div className="skeleton h-8 w-44"></div>
+              <div className="skeleton h-6 w-16 rounded-full"></div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {Array.from({ length: ITEMS_PER_PAGE }).map((_, idx) => (
+                <NewsItem key={idx} compact={true} loading={true} />
+              ))}
+            </div>
+          </section>
         </div>
       )
     }
@@ -430,6 +453,8 @@ export class News extends Component {
                         : categoryKey.toUpperCase()
                     }
                     source={article.source_name || article.source_id || 'GenZ News'}
+                    pubDate={article.pubDate}
+                    pubDateTZ={article.pubDateTZ}
                   />
                 </div>
               ))}
